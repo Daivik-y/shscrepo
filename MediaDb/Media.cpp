@@ -1,20 +1,29 @@
-#include <iostream>
 #include "Media.h"
+#include <cstring>
+#include <iostream>
 using namespace std;
 
-Media::Media(string t, int y) {
-  title = t;
-  year = y;
+// Constructor
+Media::Media(const char t[], int y) {
+    strncpy(title, t, sizeof(title) - 1);
+    title[sizeof(title) - 1] = '\0';
+    year = y;
 }
 
-string Media::getTitle(){
-  return Title;
+// Getter for title
+const char* Media::getTitle() {
+    return title;
 }
 
-int Media::getYear(){
-  return Year;
+// Getter for year
+int Media::getYear() {
+    return year;
 }
 
-
-
-
+void Media::print() {
+  cout << "Title: " << title << endl;
+  cout << "Year: " << year << endl;
+  
+}
+Media::~Media() {
+}

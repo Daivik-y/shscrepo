@@ -1,20 +1,19 @@
-#ifndef Media_H
-#define Media_H
-
-#include <string>
-using namespace std;
+#ifndef MEDIA_H
+#define MEDIA_H
 
 class Media {
- private:
-  string title;
-  int year;
+private:
+    char title[100];
+    int year;
 
- public:
-  Media(string t. int y);
+public:
+    Media(const char t[], int y);
 
-  //getter
+    const char* getTitle();
+    int getYear();
 
-  string getTitle();
-  int getYear();
-    
-}
+    virtual void print();
+    virtual ~Media();
+};
+
+#endif
