@@ -1,3 +1,13 @@
+//Commands:
+// GN,GS,GE,GW -> move north, south, east, west
+// Take followed by item name
+// Drop followed by item name
+// inventory to list items
+// QUIT to end the game
+//Objective: take the orb
+//fastest path: gw,gs,take orb
+
+
 #include <iostream>
 #include <cstring> //helps with caps
 #include <cctype>
