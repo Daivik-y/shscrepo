@@ -104,29 +104,32 @@ int main() {
 
     // loop
 Room* current = outside;
+vector<Item> inventory;
 current->describe(); //describe current room
 //split line into two words
 char line[100];
-while (true) {
-    cout << "\n> ";
-    if (!cin.getline(line, sizeof(line))) {
-        break;
-    }
+bool playing = true;
+cout << "\n ";  
+while (playing && cin.getline(line, sizeof(line))){
+  
     char empty[1] = "";
     char* command = strtok(line, " ");         // first word
-    char* direction = strtok(nullptr, " ");    // second word
+    char* item = strtok(nullptr, " ");    // second word
 
     if (command == nullptr) {
         command = empty; 
     }
     toUpper(command);
     
-    if (direction == nullptr) {
-        direction = empty;
-    }
-    toUpper(direction);
+    if (item == nullptr) {
+        item = empty;
+    }    
+    toUpper(item);
+    
     if (strcmp(command, "QUIT") == 0) {
         break;
+
+
     } else if (strcmp(command, "GN") == 0 || strcmp(command, "GS") == 0 ||
                strcmp(command, "GE") == 0 || strcmp(command, "GW") == 0) {
         // figure out which direction the player meant
@@ -136,16 +139,65 @@ while (true) {
         if (strcmp(command, "GE") == 0) fullDirection = "EAST";
         if (strcmp(command, "GW") == 0) fullDirection = "WEST";
 
-        Room* next = current->getExit(fullDirection);
+
+	Room* next = current->getExit(fullDirection);
         if (next == nullptr) {
             cout << "can't go that way." << endl;
         } else {
-            current = next;
+	  current = next;//moving player
             current->describe();
-        }
-    } else {
+	}
+    }
+
+
+    else if (strcmp(command, "TAKE") == 0) {
+            if (item[0] == '\0') {
+                cout << "Take what?" << endl;
+            } else {
+	      Item taken;//temp var
+                if (current->removeItem(item, taken)) {
+                    inventory.push_back(taken);
+                    cout << "You picked up the " << taken.name << endl;
+                    if (strcmp(taken.name, "ORB") == 0) {
+                        cout << "CONGRATS! You win!" << endl;
+                        break;                    // ends the loop
+                    }
+                } else {
+                    cout << "That item is not her" << endl;
+                }
+            }
+    } else if (strcmp(command, "INVENTORY") == 0) {//output stuff in inventory
+            cout << "you are carrying:" << endl;
+            for (size_t i = 0; i < inventory.size(); i++) {
+                cout << inventory[i].name << endl;
+            } 
+        } else if (strcmp(command, "DROP") == 0) {
+            bool found = false;
+            for (size_t i = 0; i < inventory.size(); i++) {
+                if (strcmp(inventory[i].name, item) == 0) {
+                    current->addItem(inventory[i]);               // put it in room
+                    inventory.erase(inventory.begin() + i);       // remove it from player
+                    cout << "You dropped the " << item << endl;
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                cout << "you dont have that item." << endl;
+            }
+
+	    cout << "\n";
+      }
+
+    else {
         cout <<
 	  "dont understand what you mean" << endl;
     }
 }
-cout << "Ty for playing" << endl;
+    cout << "Ty for playing" << endl;
+    //cleanup
+    for (size_t i = 0; i < rooms.size(); i++) {
+        delete rooms[i];
+     }
+    return 0;
+}

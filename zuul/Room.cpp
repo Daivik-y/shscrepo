@@ -11,7 +11,7 @@ void Room::setExit(const char* direction, Room* neighbor) {
 }
 
 Room* Room::getExit(const char* direction) const {
-    if (exits.count(direction) == 0) {
+  if (exits.count(direction) == 0) { //look for exits
         return 0;
     }
     return exits.at(direction);
@@ -22,12 +22,18 @@ void Room::addItem(const Item& item) {
 }
 
 bool Room::removeItem(const char* itemName, Item& out) {
-    return false;  // placeholder
+    for (size_t i = 0; i < items.size(); i++) {
+        if (strcmp(items[i].name, itemName) == 0) {   // found the item
+            out = items[i];                           
+            items.erase(items.begin() + i);     
+            return true;
+        }
+    }
+    return false;                                     //no match
 }
 
 void Room::describe() const {
     cout << description << endl;
-    void Room::describe() const {
 
       cout << "There are exits:" << endl;
       // if exit has a pointer... output exit
