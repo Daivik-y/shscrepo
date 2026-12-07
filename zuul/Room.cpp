@@ -27,4 +27,23 @@ bool Room::removeItem(const char* itemName, Item& out) {
 
 void Room::describe() const {
     cout << description << endl;
+    void Room::describe() const {
+
+      cout << "There are exits:" << endl;
+      // if exit has a pointer... output exit
+      if (getExit("NORTH") != nullptr) cout << "NORTH ";
+      if (getExit("SOUTH") != nullptr) cout << "SOUTH ";
+      if (getExit("EAST") != nullptr) cout << "EAST ";
+      if (getExit("WEST") != nullptr) cout << "WEST ";
+      cout << endl;
+
+      
+      if (items.empty()) {
+          cout << "There are no items in the room." << endl;
+      } 
+      //print out items in room
+      for (size_t i = 0; i < items.size(); i++) {
+     cout << "There is a " << items[i].name << " here" << endl;
+ }
 }
+
